@@ -54,5 +54,4 @@ class Doctor(User):
         blank=True,verbose_name="spécialités"
     )
     class Meta:
-        
         verbose_name_plural="Doctor"
