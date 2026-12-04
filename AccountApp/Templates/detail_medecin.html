@@ -1,0 +1,13 @@
+{% comment %} <h1> Bonjour Dr {{doc.username}}</h1> {% endcomment %}
+<h1> Bonjour Dr {{doc}}</h1>
+
+<h2 class="h4 mt-4">Rendez-vous</h2>
+<ul>
+    {% for rdv in appointments %}{# Rendez-vous du médecin #}
+        <li>{{ rdv.appointment_date|date:"d/m/Y H:i" }} - {{ rdv.patient }} ({{ rdv.get_status_display }})</li>{# Filtre date #}
+    {% empty %}
+        <li class="text-muted">Aucun rendez-vous.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'list_medecin' %}" class="btn btn-secondary">Retour</a>

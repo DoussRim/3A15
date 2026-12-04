@@ -1,0 +1,19 @@
+<h1>Liste des Medecins</h1>
+<ul>
+{% for d in doctor %}
+{% comment %} {% set a=0%} {% endcomment %}
+  
+    <li>Licence Number: {{d.license_number}}</li>
+    <li>Phone: {{d.phone}}</li>
+    <li>
+        {%for spec in d.spetialities.all %}
+            <b>{{spec.name}}-</b>
+            {%empty%}<b>Aucune spécialité</b>
+        {%endfor%}
+    </li>
+    <li><a href="{% url 'detail' d.pk %}">Details</a></li>
+    --------------------------------------------
+    {%empty %}<li>Aucun medecin</li>
+    
+{%endfor%}
+</ul>
