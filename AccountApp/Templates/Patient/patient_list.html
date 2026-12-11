@@ -1,0 +1,31 @@
+
+<div class="container mt-4">
+  <h1 class="h3 mb-3">Liste des patients</h1>
+
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>CIN</th>
+        <th>Téléphone</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for patient in patients %}
+        <tr>
+          <td>{{ patient.get_full_name|default:patient.username }}</td>
+          <td>{{ patient.national_id }}</td>
+          <td>{{ patient.phone }}</td>
+          <td>
+            {% comment %} <a href="{% url 'mes_rdv' patient.id %}">Mes rendez-vous</a> {% endcomment %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="4" class="text-center text-muted">Aucun patient.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

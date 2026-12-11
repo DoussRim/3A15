@@ -1,6 +1,6 @@
 {% comment %} <h1> Bonjour Dr {{doc.username}}</h1> {% endcomment %}
 <h1> Bonjour Dr {{doc}}</h1>
-
+ <li>{{ doc.appointment_date|date:"d/m/Y H:i" }} - {{ doc.patient }} ({{ doc.get_status_display }})</li>{# Filtre date #}
 <h2 class="h4 mt-4">Rendez-vous</h2>
 <ul>
     {% for rdv in appointments %}{# Rendez-vous du médecin #}
