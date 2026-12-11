@@ -18,7 +18,7 @@
           <td>{{ patient.national_id }}</td>
           <td>{{ patient.phone }}</td>
           <td>
-            {% comment %} <a href="{% url 'mes_rdv' patient.id %}">Mes rendez-vous</a> {% endcomment %}
+             <a href="{% url 'mes_rdv' patient.id %}">Mes rendez-vous</a> 
           </td>
         </tr>
       {% empty %}

@@ -1,0 +1,37 @@
+<h1> Rendez-vous de {{patient.username}}
+    <table border=1>
+        <tr>
+            <th>Date</th>
+            <th>Médecin</th>
+            <th>Durée</th>
+            <th>Statut</th>
+            <th>Cancel</th>
+            <th>Update</th>
+        </tr>
+        {%for rdv in rdvs%}
+        <tr>
+            <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+            <td>{{rdv.doctor.get_full_name|default:rdv.doctor.username}}</td>
+            <td>{{ rdv.duration_minute }} min</td>
+            <td>{{ rdv.get_status_display }}</td>
+            {% comment %} <td>{{ rdv.status }}</td> {% endcomment %}
+            <td>
+                <form method="post" action="{% url 'cancel_RDV' rdv.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" 
+                    {% if rdv.status == rdv.Status.CANCELLED %} disabled{%endif%}>
+                        Annulé </button>
+                </form>
+            </td>
+            <td>
+                {% if rdv.status == rdv.Status.PENDING %}
+                <a href="{%  url 'update_RDV' rdv.pk%}">Update</a>
+                {%endif%}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="text-center text-muted">Aucun rendez-vous.</td>
+        </tr>
+        {%endfor%}
+    </table>
